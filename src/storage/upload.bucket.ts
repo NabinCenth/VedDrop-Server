@@ -12,7 +12,7 @@ export  async function PutUrl(type:string, name:string, size:number,key:string):
     ContentLength: size
   }),
   {expiresIn: 600,
-signableHeaders: new Set(["content-type"])
+signableHeaders: new Set(["content-type","content-disposition","content-length"])
 })
 }
 

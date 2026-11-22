@@ -17,7 +17,7 @@ uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) =>
     "upload-url": uploadUrl,
     "X-File-Name": fileName ?? "unknown",
     "Content-Type": fileType?? "application/octet-stream",
-    "Content-Length": req.get("Content-Length") ?? "0",
+    "Content-Length": fileSize ?? "0",
     uploadId: fileId
   };
   const pin = generatePin();
