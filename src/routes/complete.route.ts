@@ -1,11 +1,10 @@
 import { Router } from "express";
 import "dotenv/config";
 import type { Request, Response } from "express";
-import {PoolConn} from "../config/db.config.js";
+import {pool } from "../config/db.config.js";
 import {s3Client} from "../config/bucket.config.js";
 import { HeadObjectCommand, S3ServiceException } from "@aws-sdk/client-s3";
 export const complete = Router();
-const pool = PoolConn();
 const bucket = s3Client;
 complete.post("/complete",async (req: Request, res: Response)=>{
     const {uploadId,fileSize}=req.body;

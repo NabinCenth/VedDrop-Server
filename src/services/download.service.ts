@@ -1,10 +1,8 @@
-import {PoolConn} from "../config/db.config.js";
+import {pool} from "../config/db.config.js";
 import {s3Client} from "../config/bucket.config.js";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import type {Request,Response} from "express";
 import { pipeline } from "node:stream/promises";
-
-const pool = PoolConn();
 export async function downloadgateway(req: Request,res:Response){
     const controller =new AbortController();
     const Pin=req.body.pin;

@@ -1,11 +1,10 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import {PoolConn} from "../config/db.config.js";
+import {pool} from "../config/db.config.js";
 import { PutUrl } from "../storage/upload.bucket.js";
 import { VerifyUplMeta } from "../utils/middleware/checkUplMeta.js";
 import { generatePin,generateStorageKey } from "../utils/PinGenerator.js";
 export const uploadRouter = Router();
-const pool = PoolConn();
 
 uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) => {
   const fileId=generateStorageKey();//STorage Key for the bucket and File ID for the database
