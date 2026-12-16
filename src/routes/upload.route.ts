@@ -12,18 +12,20 @@ uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) =>
   const {fileName, fileType, fileSize} = req.body;
   const uploadUrl= await PutUrl(fileType,fileName,fileSize,fileId);
   // const uploadUrl="www.googlecom"
-  const data = {
+   const pin = generatePin();
+   const data = {
     "upload-url": uploadUrl,
     "X-File-Name": fileName ?? "unknown",
     "Content-Type": fileType?? "application/octet-stream",
     "Content-Length": fileSize ?? "0",
-    uploadId: fileId
+    uploadId: fileId,
+    pin: pin
   };
-  const pin = generatePin();
+ 
 
   const result = await pool.query(
     "INSERT INTO VedDrop (storage_key, file_name, file_type, file_size,pin_hash) VALUES ($1, $2, $3, $4,$5)   RETURNING file_id",
-    [fileId, data["X-File-Name"], data["Content-Type"], data["Content-Length"], pin],
+    [fileId, data["X-File-Name"], data["Content-Type"], data["Content-Length"], data["pin"]],
   );
   const uploadId = result.rows[0].file_id;
   data.uploadId = uploadId;
