@@ -34,6 +34,7 @@ export async function downloadgateway(req: Request,res:Response){
             const response = await s3Client.send(command,{abortSignal: controller.signal as AbortSignal});
         const contentType = response.ContentType || 'application/octet-stream';
        if(contentType) {res.setHeader('Content-Type', contentType);}
+       res.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
         res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
 
        response.ContentLength? 
