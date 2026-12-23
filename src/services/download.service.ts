@@ -11,8 +11,9 @@ export async function downloadgateway(req: Request,res:Response){
     //a input pin is validated
     try{
         const result = await pool.query("SELECT   file_name, file_size,status,storage_key FROM VedDrop WHERE pin_hash=$1",[Pin]);
-        console.log("Query result:", result.rows[0].file_size);
+        console.log("Query result:", result.rows.length);
         if(result.rows.length===0){
+            console.log("Invalid Pin:", Pin);
             return res.status(404).json({ message: "Invalid Pin" });
         };
         const fileName=result.rows[0].file_name;
