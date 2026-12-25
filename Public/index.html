@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171817" />
+    <meta
+      name="description"
+      content="This is not a place to play. Go back."
+    />
+    <meta
+      name="strix-verification"
+      content="strix-verify-2b9410f1f2d841e505c154629c9fd700"
+    />
+    <title>Go back, son. — VedDrop</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Campton, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        background: #171817;
+        color: #e8e6df;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .page {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: clamp(1.5rem, 5vw, 4.5rem);
+      }
+
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        color: #a6a49b;
+        font-size: 0.875rem;
+      }
+
+      .wordmark {
+        color: #e8e6df;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+
+      .masthead-note {
+        text-align: right;
+      }
+
+      main {
+        display: flex;
+        width: min(100%, 70rem);
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        align-self: center;
+        padding: 8vh 0;
+      }
+
+      .warning-mark {
+        display: grid;
+        width: 3.5rem;
+        aspect-ratio: 1;
+        place-items: center;
+        margin-bottom: clamp(2rem, 5vw, 4rem);
+        border: 1px solid #505449;
+        border-radius: 50%;
+        color: #b5b9a7;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      h1 {
+        max-width: 11ch;
+        margin: 0;
+        font-size: clamp(4rem, 11vw, 9.5rem);
+        font-weight: 600;
+        letter-spacing: -0.09em;
+        line-height: 0.9;
+      }
+
+      .message {
+        max-width: 34rem;
+        margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
+        color: #a6a49b;
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        line-height: 1.55;
+      }
+
+      .actions {
+        margin-top: clamp(2rem, 5vw, 3.5rem);
+      }
+
+      .back-link {
+        display: inline-flex;
+        min-height: 3.25rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.25rem;
+        border: 1px solid #e8e6df;
+        border-radius: 2px;
+        background: #e8e6df;
+        color: #171817;
+        cursor: pointer;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease;
+      }
+
+      .back-link:hover {
+        background: transparent;
+        color: #e8e6df;
+      }
+
+      .back-link:focus-visible {
+        outline: 2px solid #b5b9a7;
+        outline-offset: 4px;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #363a33;
+        color: #777970;
+        font-size: 0.75rem;
+      }
+
+      @media (max-width: 540px) {
+        .page {
+          padding: 1.5rem;
+        }
+
+        .masthead-note {
+          max-width: 11rem;
+        }
+
+        .footer {
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <span class="wordmark">VedDrop</span>
+        <span class="masthead-note">A quiet space for sharing files</span>
+      </header>
+
+      <main>
+        <div class="warning-mark" aria-hidden="true">!</div>
+        <h1>Go back, son.</h1>
+        <p class="message">This is not a place to play.</p>
+        <div class="actions">
+          <button class="back-link" id="back-button" type="button">Go back</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>VedDrop</span>
+        <span>Made for sharing, not playing.</span>
+      </footer>
+    </div>
+    <script>
+      document
+        .getElementById("back-button")
+        .addEventListener("click", () => window.history.back());
+    </script>
+  </body>
+</html>
