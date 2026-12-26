@@ -1,0 +1,35 @@
+# VedDrop status code reference (for developers and AI assistants)
+# This is the intended contract. Keep it in sync with the server and client.
+
+# Error response body (JSON):
+#   { "code": "RATE_LIMITED", "message": "Too many attempts, wait a bit" }
+
+## Success
+200 OK                   Download succeeded
+201 Created              Upload stored, PIN returned
+
+## Client errors (the request is the problem)
+400 BAD_REQUEST          Missing file or malformed PIN
+404 INVALID_PIN          No file for this PIN (counts toward wrong-PIN limit)
+410 FILE_EXPIRED         PIN existed but the file has been removed
+                         (needs the server to remember expired PINs)
+413 FILE_TOO_LARGE       Upload exceeds the size limit
+429 RATE_LIMITED         A token bucket is empty; send Retry-After (seconds)
+
+## Server errors (the server is the problem)
+500 INTERNAL_ERROR       Unexpected crash or unhandled exception
+500 FILE_WRITE_FAILED    fs could not save the upload
+500 FILE_READ_FAILED     fs could not read the stored file
+500 RATE_LIMITER_FAILED  Bucket logic threw an error (not an empty bucket)
+503 SERVER_BUSY          Temporarily overloaded; client may retry later
+507 STORAGE_FULL         No disk space or storage quota reached
+
+## Client only (no HTTP status received)
+NETWORK_ERROR            fetch threw: offline, server down or CORS blocked
+DOWNLOAD_INTERRUPTED     response.blob() threw partway through
+
+## Rules
+- Check response.ok first, then read "code" from the body.
+- One status can have several codes, so branch on "code" for details.
+- If the headers must be read across origins, list Content-Disposition and
+  Retry-After in Access-Control-Expose-Headers.

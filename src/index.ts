@@ -23,7 +23,7 @@ app.use(uploadRouter);
 app.use(complete);
 app.use(downloadRouter);
 app.get("/", (_req: Request, res: Response) => {
-  res.send("Server is running");
+  res.send(publicDirectory);
 });
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
