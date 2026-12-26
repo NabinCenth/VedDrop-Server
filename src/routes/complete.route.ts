@@ -18,7 +18,7 @@ complete.post("/complete",async (req: Request, res: Response)=>{
     try {
      const response = await bucket.send(command);
      if(response.ContentLength==fileSize){
-      pool.query("UPDATE veddrop SET status='active' WHERE file_id=$1", [uploadId]);
+      await pool.query("UPDATE veddrop SET status='active' WHERE file_id=$1", [uploadId]);
       return res.status(200).json({message: "File is active"}); 
      }
      else{
