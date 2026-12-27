@@ -26,7 +26,7 @@ app.use(complete);
 app.use(downloadRouter);
 app.get("/health", (req: Request, res: Response) => {
 if (req.method === "GET") {
-  throw new AppError("Health check failed",200);
+  throw new AppError("Health check failed",200,'INVALID_HEALTH_CHECK');
 }
 })
 app.use(ErrorHandler);

@@ -5,7 +5,8 @@ if(err instanceof AppError){
     console.error(`Error: ${err.message}, Status Code: ${err.statusCode}`);
       res.status(err.statusCode).json({
         status:"error",
-        message:err.message
+        message:err.message,
+        code:err.code
     })
 }
 }
