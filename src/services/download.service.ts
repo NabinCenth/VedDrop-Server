@@ -53,7 +53,10 @@ export async function downloadgateway(req: Request,res:Response){
             
         }
     } catch (error) {
-        console.error("Error occurred while querying the database:", error);
+        console.error("Error occurred ", error);
+        if (error instanceof AppError) {
+            throw error;
+        }
         throw new AppError("Internal Server Error",500,"INTERNAL_SERVER_ERROR");
        
     }
@@ -64,4 +67,3 @@ export async function downloadgateway(req: Request,res:Response){
 console.log("Pin received:", Pin);
 
 }
-

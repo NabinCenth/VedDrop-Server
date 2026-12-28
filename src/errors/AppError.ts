@@ -11,5 +11,6 @@ export default class AppError extends Error {
     this.statusCode = statusCode||500;
     this.code = code||"INTERNAL_SERVER_ERROR";
     this.isOperational = true;
+  
   }
 }
