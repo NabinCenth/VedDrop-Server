@@ -3,6 +3,7 @@ import {s3Client} from "../config/bucket.config.js";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import type {Request,Response} from "express";
 import { pipeline } from "node:stream/promises";
+import AppError from "../errors/AppError.js";
 export async function downloadgateway(req: Request,res:Response){
     const controller =new AbortController();
     const Pin=req.body.pin;
@@ -14,17 +15,17 @@ export async function downloadgateway(req: Request,res:Response){
         console.log("Query result:", result.rows.length);
         if(result.rows.length===0){
             console.log("Invalid Pin:", Pin);
-            return res.status(404).json({ message: "Invalid Pin" });
+            throw new AppError("Invalid Pin",404,"INVALID_PIN");
         };
         const fileName=result.rows[0].file_name;
         const fileSize=result.rows[0].file_size;
         const status=result.rows[0].status;
         const storageKey=result.rows[0].storage_key;
         if(status=="pending"){
-            return res.status(400).json({message: "File is not active"});
+            throw new AppError("File is not ready for download",400,"FILE_NOT_READY");
         }
         else if(status=="expired"){
-            return res.status(400).json({message: "File is expired"});
+            throw new AppError("File is expired",400,"FILE_EXPIRED");
         }
         if (status=="active"){
             try{
@@ -46,14 +47,15 @@ export async function downloadgateway(req: Request,res:Response){
             }
             catch(error){
                 console.error("Error occurred while fetching the file from S3:", error);
-                return res.status(500).json({message: "Unable to fetch the file"});
+                throw new AppError("Unable to fetch the file",500,"UNABLE_TO_FETCH_FILE");
             }
            
             
         }
     } catch (error) {
         console.error("Error occurred while querying the database:", error);
-        res.status(500).json({message: "Internal Server Error"});
+        throw new AppError("Internal Server Error",500,"INTERNAL_SERVER_ERROR");
+       
     }
     finally{
           console.log("Client disconnected, aborting the download");

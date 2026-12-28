@@ -1,4 +1,5 @@
 import { Router } from "express";
+import AppError from "../errors/AppError.js";
 import "dotenv/config";
 import type { Request, Response } from "express";
 import {pool } from "../config/db.config.js";
@@ -22,13 +23,13 @@ complete.post("/complete",async (req: Request, res: Response)=>{
       return res.status(200).json({message: "File is active"}); 
      }
      else{
-     return res.status(400).json({message: "File size mismatch"});
+        throw new AppError("File size mismatch",400,"FILE_SIZE_MISMATCH");
      }
     } catch (error) {
      if (error instanceof S3ServiceException && error.$metadata?.httpStatusCode === 404) {
-      return res.status(404).json({message: "File not found"});
+      throw new AppError("File not found in storage",404,"FILE_NOT_FOUND");
      } else {
-      return res.status(500).json({message: "Unable to verify file"});
+      throw new AppError("Unable to verify file",500,"UNABLE_TO_VERIFY_FILE");
      }
     }
 

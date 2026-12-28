@@ -4,6 +4,7 @@ import {pool} from "../config/db.config.js";
 import { PutUrl } from "../storage/upload.bucket.js";
 import { VerifyUplMeta } from "../utils/middleware/checkUplMeta.js";
 import { generatePin,generateStorageKey } from "../utils/PinGenerator.js";
+import AppError from "../errors/AppError.js";
 export const uploadRouter = Router();
 
 uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) => {
@@ -22,8 +23,8 @@ uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) =>
     pin: pin
   };
  
-
-  const result = await pool.query(
+try{
+   const result = await pool.query(
     "INSERT INTO VedDrop (storage_key, file_name, file_type, file_size,pin_hash) VALUES ($1, $2, $3, $4,$5)   RETURNING file_id",
     [fileId, data["X-File-Name"], data["Content-Type"], data["Content-Length"], data["pin"]],
   );
@@ -31,4 +32,9 @@ uploadRouter.post("/init", VerifyUplMeta, async (req: Request, res: Response) =>
   data.uploadId = uploadId;
 
   res.status(200).json(data);
+
+}
+ catch (error) {
+throw new AppError("Failed to initiate upload",500,"UPLOAD_INITIATION_FAILED");
+ }
 });
